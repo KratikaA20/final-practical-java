@@ -1,0 +1,57 @@
+// Shortened Java Solutions
+
+// (a) Autoboxing & Unboxing Sum
+import java.util.*;
+class AutoSum {
+    public static void main(String[] args) {
+        List<Integer> nums = Arrays.asList(Integer.parseInt("10"), 20, 30);
+        int sum = 0;
+        for (int n : nums) sum += n;
+        System.out.println("Sum = " + sum);
+    }
+}
+
+// (b) Simple Serialization
+import java.io.*;
+class Student implements Serializable {
+    String name; int id;
+    Student(String n, int i){ name=n; id=i; }
+}
+class SerializeDemo {
+    public static void main(String[] args) throws Exception {
+        ObjectOutputStream o = new ObjectOutputStream(new FileOutputStream("s.ser"));
+        o.writeObject(new Student("A", 1)); o.close();
+        ObjectInputStream in = new ObjectInputStream(new FileInputStream("s.ser"));
+        Student s=(Student)in.readObject(); in.close();
+        System.out.println(s.name+" "+s.id);
+    }
+}
+
+// (c) Menu-Based Employee App
+import java.io.*;
+class EmployeeApp {
+    public static void main(String[] a) throws Exception {
+        Scanner sc = new Scanner(System.in);
+        File f = new File("emp.txt");
+        while (true) {
+            System.out.println("1.Add 2.Display 3.Exit");
+            switch (sc.nextInt()) {
+                case 1:
+                    sc.nextLine();
+                    System.out.print("Name: "); String n=sc.nextLine();
+                    System.out.print("ID: "); String id=sc.nextLine();
+                    System.out.print("Desig: "); String d=sc.nextLine();
+                    System.out.print("Salary: "); double s=sc.nextDouble();
+                    FileWriter w=new FileWriter(f,true);
+                    w.write(n+","+id+","+d+","+s+"
+"); w.close();
+                    break;
+                case 2:
+                    BufferedReader br=new BufferedReader(new FileReader(f));
+                    String line; while((line=br.readLine())!=null) System.out.println(line);
+                    br.close(); break;
+                case 3: return;
+            }
+        }
+    }
+}
